@@ -3,6 +3,7 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import com.example.todo.util.DB_NAME
 
 @Database(entities = arrayOf(Todo::class), version = 1) // entities berisi table apa yang ada di dalam databasenya
 abstract class TodoDatabase: RoomDatabase() {
@@ -16,7 +17,7 @@ abstract class TodoDatabase: RoomDatabase() {
         fun buildDatabase(context: Context) = Room.databaseBuilder(
             context.applicationContext,
             TodoDatabase::class.java,
-            "newtododb"
+            DB_NAME
         ).build()
 
         operator fun invoke(context: Context) {

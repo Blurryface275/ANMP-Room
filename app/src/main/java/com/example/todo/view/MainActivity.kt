@@ -6,6 +6,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.navigation.NavController
+import androidx.navigation.Navigation
+import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.ui.NavigationUI
 import com.example.todo.R
 import com.example.todo.databinding.ActivityMainBinding
 
@@ -17,5 +20,15 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
        binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        // setup actionn bar
+        navController = (supportFragmentManager.findFragmentById(R.id.navHost) as NavHostFragment).navController
+        NavigationUI.setupActionBarWithNavController(this, navController)
+
     }
+
+    override fun onSupportNavigateUp(): Boolean {
+        return NavigationUI.navigateUp(navController, null)
+    }
+
 }
